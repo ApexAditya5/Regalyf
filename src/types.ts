@@ -4,7 +4,20 @@ export type RoutePath =
   | 'founders-match'
   | 'reviews'
   | 'join'
+  | 'signin'
+  | 'signup'
   | 'dashboard';
+
+export type JoinIntent = 'cofounder' | 'application';
+
+export interface MemberAccount {
+  id: string;
+  fullName: string;
+  email: string;
+  password: string;
+  createdAt: string;
+  accountType: 'basic' | 'cofounder' | 'applicant';
+}
 
 export type HouseCity = 'London' | 'New York' | 'Singapore';
 

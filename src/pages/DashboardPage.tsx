@@ -14,6 +14,8 @@ const TIME_SLOTS = ['09:00 – 11:00', '11:30 – 13:30', '14:00 – 16:00', '17
 
 export function DashboardPage() {
   const {
+    currentUser,
+    signOut,
     application,
     updateApplicationProfile,
     interestedFounders,
@@ -38,8 +40,12 @@ export function DashboardPage() {
   const [bookingPurpose, setBookingPurpose] = useState('');
 
   // Profile form
-  const [fullName, setFullName] = useState(application?.fullName ?? 'Member Preview');
-  const [email, setEmail] = useState(application?.email ?? 'member@regalf.org');
+  const [fullName, setFullName] = useState(
+    currentUser?.fullName ?? application?.fullName ?? 'Member Preview'
+  );
+  const [email, setEmail] = useState(
+    currentUser?.email ?? application?.email ?? 'member@regalf.org'
+  );
   const [currentRole, setCurrentRole] = useState(application?.currentRole ?? 'Founder & Operator');
   const [preferredCity, setPreferredCity] = useState<HouseCity>(
     application?.preferredCity ?? 'London'
@@ -86,6 +92,12 @@ export function DashboardPage() {
     { id: 'profile', label: 'Profile & Access' },
   ];
 
+  const accountSubtitle = currentUser
+    ? application
+      ? `${currentUser.id} · Queue ${application.queueNumber} · ${application.preferredCity} House`
+      : `${currentUser.id} · Basic ID · Complete Join REGALF to find co-founders or submit an application`
+    : 'Not signed in · Use Sign In, Sign Up, or Join REGALF to create your personal ID.';
+
   return (
     <main className="flex-1 bg-light-surface">
       {/* Portal Header */}
@@ -94,23 +106,40 @@ export function DashboardPage() {
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm uppercase text-gold">Member Portal</span>
             <h1 className="font-display text-display-md-mobile md:text-headline-lg text-on-navy">
-              {application ? application.fullName : 'Institutional Member Workspace'}
+              {currentUser?.fullName ?? application?.fullName ?? 'Institutional Member Workspace'}
             </h1>
             <p className="font-body text-body-sm text-dark-on-surface-variant">
-              {application
-                ? `Queue ${application.queueNumber} · ${application.preferredCity} House · ${application.status}`
-                : 'Preview workspace · Submit a Cohort 04 application to register your personal queue dossier.'}
+              {accountSubtitle}
             </p>
           </div>
-          {!application && (
-            <button
-              type="button"
-              onClick={() => navigate('join')}
-              className="self-start lg:self-auto px-gutter-lg py-gutter-sm bg-gold text-on-gold rounded-sm font-label text-label-sm uppercase hover:bg-light-secondary-container transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Register in Queue
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-gutter-sm self-start lg:self-auto">
+            {(!currentUser || currentUser.accountType === 'basic') && (
+              <button
+                type="button"
+                onClick={() => navigate('join')}
+                className="px-gutter-lg py-gutter-sm bg-gold text-on-gold rounded-sm font-label text-label-sm uppercase hover:bg-light-secondary-container transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Join REGALF
+              </button>
+            )}
+            {currentUser ? (
+              <button
+                type="button"
+                onClick={signOut}
+                className="px-gutter-lg py-gutter-sm border border-dark-outline text-on-navy rounded-sm font-label text-label-sm uppercase hover:border-gold hover:text-gold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Sign Out
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => navigate('signin')}
+                className="px-gutter-lg py-gutter-sm border border-dark-outline text-on-navy rounded-sm font-label text-label-sm uppercase hover:border-gold hover:text-gold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Sign In
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
@@ -150,10 +179,10 @@ export function DashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
               <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg">
                 <span className="font-label text-label-sm uppercase text-gold-deep">
-                  Queue Position
+                  {currentUser ? 'REGALF ID' : 'Queue Position'}
                 </span>
                 <p className="font-mono text-headline-sm text-navy mt-1 tabular-nums">
-                  {application ? application.queueNumber : 'RGF-04-PREVIEW'}
+                  {currentUser ? currentUser.id : application ? application.queueNumber : 'RGF-04-PREVIEW'}
                 </p>
               </div>
               <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg">

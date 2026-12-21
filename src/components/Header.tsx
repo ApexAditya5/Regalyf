@@ -12,7 +12,7 @@ const NAV_ITEMS: { label: string; route: RoutePath; anchor?: string }[] = [
 ];
 
 export function Header() {
-  const { route, navigate } = useRegalf();
+  const { route, navigate, currentUser, signOut } = useRegalf();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleNav = (next: RoutePath, anchor?: string) => {
@@ -56,26 +56,72 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right: Login & Join REGALF */}
-        <div className="hidden lg:flex items-center gap-gutter-md shrink-0">
-          <button
-            type="button"
-            onClick={() => handleNav('dashboard')}
-            className={`font-label text-label-md uppercase px-gutter-md py-gutter-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-              route === 'dashboard'
-                ? 'text-gold-deep'
-                : 'text-navy hover:text-gold-deep'
-            }`}
-          >
-            Login
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('join')}
-            className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-soft transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            <span className="font-label text-label-md uppercase">Join REGALF</span>
-          </button>
+        {/* Right: 3 Total Options (Sign In, Sign Up, Join REGALF) */}
+        <div className="hidden lg:flex items-center gap-gutter-sm shrink-0">
+          {currentUser ? (
+            <>
+              <button
+                type="button"
+                onClick={() => handleNav('dashboard')}
+                className={`font-label text-label-md uppercase px-gutter-md py-gutter-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                  route === 'dashboard'
+                    ? 'text-gold-deep'
+                    : 'text-navy hover:text-gold-deep'
+                }`}
+              >
+                Portal · {currentUser.id}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav('join')}
+                className="inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-soft transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                <span className="font-label text-label-md uppercase">Join REGALF</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  signOut();
+                }}
+                className="font-label text-label-md uppercase px-gutter-md py-gutter-sm text-light-on-surface-variant hover:text-navy border border-light-outline-variant rounded-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change"
+              >
+                Sign Out
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => handleNav('signin')}
+                className={`font-label text-label-md uppercase px-gutter-md py-gutter-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                  route === 'signin'
+                    ? 'text-gold-deep'
+                    : 'text-navy hover:text-gold-deep'
+                }`}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav('signup')}
+                className={`inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm border transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                  route === 'signup'
+                    ? 'border-gold bg-gold-tint text-on-gold-tint'
+                    : 'border-navy text-navy hover:bg-light-surface-container'
+                }`}
+              >
+                <span className="font-label text-label-md uppercase">Sign Up</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav('join')}
+                className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-soft transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                <span className="font-label text-label-md uppercase">Join REGALF</span>
+              </button>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -110,21 +156,59 @@ export function Header() {
               </button>
             );
           })}
-          <div className="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-md">
-            <button
-              type="button"
-              onClick={() => handleNav('dashboard')}
-              className="font-label text-label-lg uppercase text-navy py-2 px-1 cursor-pointer"
-            >
-              Login
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('join')}
-              className="px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md uppercase cursor-pointer"
-            >
-              Join REGALF
-            </button>
+          <div className="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center gap-gutter-sm">
+            {currentUser ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleNav('dashboard')}
+                  className="font-label text-label-md uppercase text-navy py-2 px-2 cursor-pointer"
+                >
+                  Portal ({currentUser.id})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('join')}
+                  className="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md uppercase cursor-pointer"
+                >
+                  Join REGALF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    signOut();
+                  }}
+                  className="px-gutter-md py-gutter-sm border border-light-outline-variant text-navy rounded-sm font-label text-label-md uppercase cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleNav('signin')}
+                  className="font-label text-label-md uppercase text-navy py-2 px-2 cursor-pointer"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('signup')}
+                  className="px-gutter-md py-gutter-sm border border-navy text-navy rounded-sm font-label text-label-md uppercase cursor-pointer"
+                >
+                  Sign Up
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('join')}
+                  className="px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md uppercase cursor-pointer"
+                >
+                  Join REGALF
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}

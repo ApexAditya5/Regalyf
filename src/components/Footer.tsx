@@ -64,10 +64,24 @@ export function Footer() {
             </button>
             <button
               type="button"
-              onClick={() => navigate('dashboard')}
+              onClick={() => navigate('signin')}
               className="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy transition-colors cursor-pointer"
             >
-              Member Portal
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('signup')}
+              className="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy transition-colors cursor-pointer"
+            >
+              Sign Up
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('join')}
+              className="font-body text-body-sm text-gold hover:text-on-navy transition-colors cursor-pointer"
+            >
+              Join REGALF
             </button>
           </div>
 

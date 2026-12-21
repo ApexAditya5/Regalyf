@@ -11,6 +11,8 @@ import type {
   ApplicationRecord,
   HouseCity,
   InfoModalType,
+  JoinIntent,
+  MemberAccount,
   MembershipPathway,
   ReviewEntry,
   RoomBooking,
@@ -18,6 +20,8 @@ import type {
 } from '../types';
 
 interface PersistedState {
+  accounts: MemberAccount[];
+  currentAccountId: string | null;
   application: ApplicationRecord | null;
   interestedFounders: Record<string, string>; // founderId -> note
   rsvpSessionIds: string[];
@@ -25,11 +29,14 @@ interface PersistedState {
   premiumUnlocked: boolean;
   customReviews: ReviewEntry[];
   activePathway: MembershipPathway;
+  joinIntent: JoinIntent;
 }
 
 const STORAGE_KEY = 'regalf_state_v1';
 
 const DEFAULT_PERSISTED: PersistedState = {
+  accounts: [],
+  currentAccountId: null,
   application: null,
   interestedFounders: {},
   rsvpSessionIds: ['s-01'],
@@ -46,6 +53,7 @@ const DEFAULT_PERSISTED: PersistedState = {
   premiumUnlocked: false,
   customReviews: [],
   activePathway: 'queue',
+  joinIntent: 'application',
 };
 
 function readInitialState(): PersistedState {
@@ -56,21 +64,39 @@ function readInitialState(): PersistedState {
     return {
       ...DEFAULT_PERSISTED,
       ...parsed,
+      accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
+      currentAccountId:
+        typeof parsed.currentAccountId === 'string' ? parsed.currentAccountId : null,
+      joinIntent: parsed.joinIntent === 'cofounder' ? 'cofounder' : 'application',
     };
   } catch {
     return DEFAULT_PERSISTED;
   }
 }
 
+interface AuthResult {
+  ok: boolean;
+  error?: string;
+  account?: MemberAccount;
+}
+
 interface RegalfContextValue {
   route: RoutePath;
   navigate: (next: RoutePath, anchorId?: string) => void;
+  currentUser: MemberAccount | null;
+  accounts: MemberAccount[];
+  signUpBasic: (fullName: string, email: string, password: string) => AuthResult;
+  signIn: (identifier: string, password: string) => AuthResult;
+  signOut: () => void;
   application: ApplicationRecord | null;
   submitApplication: (
-    data: Omit<ApplicationRecord, 'queueNumber' | 'submittedAt' | 'status'>
-  ) => ApplicationRecord;
+    data: Omit<ApplicationRecord, 'queueNumber' | 'submittedAt' | 'status'>,
+    options?: { password?: string; intent?: JoinIntent }
+  ) => { record: ApplicationRecord; account: MemberAccount };
   updateApplicationProfile: (
-    updates: Partial<Pick<ApplicationRecord, 'fullName' | 'email' | 'currentRole' | 'preferredCity' | 'pathway'>>
+    updates: Partial<
+      Pick<ApplicationRecord, 'fullName' | 'email' | 'currentRole' | 'preferredCity' | 'pathway'>
+    >
   ) => void;
   interestedFounders: Record<string, string>;
   expressInterest: (founderId: string, note: string) => void;
@@ -85,7 +111,8 @@ interface RegalfContextValue {
   reviews: ReviewEntry[];
   addReview: (entry: Omit<ReviewEntry, 'id'>) => void;
   selectedJoinPathway: MembershipPathway;
-  openJoinWithPathway: (pathway: MembershipPathway) => void;
+  selectedJoinIntent: JoinIntent;
+  openJoinWithPathway: (pathway: MembershipPathway, intent?: JoinIntent) => void;
   infoModal: InfoModalType;
   setInfoModal: (type: InfoModalType) => void;
   toastMessage: string | null;
@@ -102,9 +129,16 @@ function parseHashRoute(): RoutePath {
     'founders-match',
     'reviews',
     'join',
+    'signin',
+    'signup',
     'dashboard',
   ];
   return valid.includes(hash as RoutePath) ? (hash as RoutePath) : 'home';
+}
+
+function generateMemberId(): string {
+  const num = 1000 + Math.floor(Math.random() * 9000);
+  return `RGF-ID-${num}`;
 }
 
 export function RegalfProvider({ children }: { children: ReactNode }) {
@@ -154,9 +188,90 @@ export function RegalfProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const currentUser =
+    state.accounts.find((acc) => acc.id === state.currentAccountId) ?? null;
+
+  const signUpBasic = useCallback(
+    (fullName: string, email: string, password: string): AuthResult => {
+      const normalizedEmail = email.trim().toLowerCase();
+      const exists = state.accounts.some(
+        (acc) => acc.email.toLowerCase() === normalizedEmail
+      );
+      if (exists) {
+        return {
+          ok: false,
+          error: 'An account with this email already exists. Please sign in instead.',
+        };
+      }
+
+      const account: MemberAccount = {
+        id: generateMemberId(),
+        fullName: fullName.trim(),
+        email: normalizedEmail,
+        password,
+        createdAt: new Date().toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        }),
+        accountType: 'basic',
+      };
+
+      setState((prev) => ({
+        ...prev,
+        accounts: [account, ...prev.accounts],
+        currentAccountId: account.id,
+      }));
+      showToast(`Account created · ${account.id}`);
+      return { ok: true, account };
+    },
+    [state.accounts, showToast]
+  );
+
+  const signIn = useCallback(
+    (identifier: string, password: string): AuthResult => {
+      const lookup = identifier.trim().toLowerCase();
+      const matched = state.accounts.find(
+        (acc) =>
+          acc.email.toLowerCase() === lookup || acc.id.toLowerCase() === lookup
+      );
+      if (!matched) {
+        return {
+          ok: false,
+          error: 'No REGALF ID found for that email or ID. Please sign up or join first.',
+        };
+      }
+      if (matched.password !== password) {
+        return {
+          ok: false,
+          error: 'Incorrect password. Please try again.',
+        };
+      }
+
+      setState((prev) => ({
+        ...prev,
+        currentAccountId: matched.id,
+      }));
+      showToast(`Signed in · ${matched.id}`);
+      return { ok: true, account: matched };
+    },
+    [state.accounts, showToast]
+  );
+
+  const signOut = useCallback(() => {
+    setState((prev) => ({ ...prev, currentAccountId: null }));
+    showToast('Signed out');
+    navigate('home');
+  }, [navigate, showToast]);
+
   const openJoinWithPathway = useCallback(
-    (pathway: MembershipPathway) => {
-      setState((prev) => ({ ...prev, activePathway: pathway }));
+    (pathway: MembershipPathway, intent?: JoinIntent) => {
+      setState((prev) => ({
+        ...prev,
+        activePathway: pathway,
+        joinIntent:
+          intent ?? (pathway === 'founders-match' ? 'cofounder' : 'application'),
+      }));
       navigate('join');
     },
     [navigate]
@@ -164,8 +279,13 @@ export function RegalfProvider({ children }: { children: ReactNode }) {
 
   const submitApplication = useCallback(
     (
-      data: Omit<ApplicationRecord, 'queueNumber' | 'submittedAt' | 'status'>
-    ): ApplicationRecord => {
+      data: Omit<ApplicationRecord, 'queueNumber' | 'submittedAt' | 'status'>,
+      options?: { password?: string; intent?: JoinIntent }
+    ): { record: ApplicationRecord; account: MemberAccount } => {
+      const intent: JoinIntent =
+        options?.intent ??
+        (data.pathway === 'founders-match' ? 'cofounder' : 'application');
+
       const serial = 114 + Math.floor(Math.random() * 68);
       const record: ApplicationRecord = {
         ...data,
@@ -177,17 +297,57 @@ export function RegalfProvider({ children }: { children: ReactNode }) {
         }),
         status: 'Under Committee Review',
       };
-      setState((prev) => ({
-        ...prev,
-        application: record,
-        activePathway: data.pathway,
-        premiumUnlocked:
-          data.pathway === 'founders-match' || prev.premiumUnlocked,
-      }));
-      showToast(`Application submitted · Queue ${record.queueNumber}`);
-      return record;
+
+      const normalizedEmail = data.email.trim().toLowerCase();
+      const existing = state.accounts.find(
+        (acc) =>
+          acc.id === state.currentAccountId ||
+          acc.email.toLowerCase() === normalizedEmail
+      );
+
+      const account: MemberAccount = existing
+        ? {
+            ...existing,
+            fullName: data.fullName.trim(),
+            email: normalizedEmail,
+            password: options?.password?.trim() || existing.password,
+            accountType: intent === 'cofounder' ? 'cofounder' : 'applicant',
+          }
+        : {
+            id: generateMemberId(),
+            fullName: data.fullName.trim(),
+            email: normalizedEmail,
+            password: options?.password || 'regalf2027',
+            createdAt: record.submittedAt,
+            accountType: intent === 'cofounder' ? 'cofounder' : 'applicant',
+          };
+
+      setState((prev) => {
+        const nextAccounts = existing
+          ? prev.accounts.map((acc) => (acc.id === existing.id ? account : acc))
+          : [account, ...prev.accounts];
+        return {
+          ...prev,
+          accounts: nextAccounts,
+          currentAccountId: account.id,
+          application: record,
+          activePathway: data.pathway,
+          joinIntent: intent,
+          premiumUnlocked:
+            intent === 'cofounder' ||
+            data.pathway === 'founders-match' ||
+            prev.premiumUnlocked,
+        };
+      });
+
+      showToast(
+        intent === 'cofounder'
+          ? `ID issued (${account.id}) · Founders' Match ready`
+          : `ID issued (${account.id}) · Queue ${record.queueNumber}`
+      );
+      return { record, account };
     },
-    [showToast]
+    [state.accounts, state.currentAccountId, showToast]
   );
 
   const updateApplicationProfile = useCallback(
@@ -200,21 +360,36 @@ export function RegalfProvider({ children }: { children: ReactNode }) {
       >
     ) => {
       setState((prev) => {
+        const activeAccount = prev.accounts.find(
+          (acc) => acc.id === prev.currentAccountId
+        );
         const base: ApplicationRecord = prev.application ?? {
           queueNumber: 'RGF-04-089',
           submittedAt: '12 Jan 2027',
           pathway: prev.activePathway,
           preferredCity: 'London' as HouseCity,
-          fullName: 'Member Preview',
-          email: 'member@regalf.org',
+          fullName: activeAccount?.fullName ?? 'Member Preview',
+          email: activeAccount?.email ?? 'member@regalf.org',
           currentRole: 'Founder & Operator',
           website: '',
           background: 'Building an enduring B2B company inside Cohort 04.',
           objective: 'Co-founder collaboration and working critiques.',
           status: 'Accepted Member',
         };
+        const updatedAccounts = activeAccount
+          ? prev.accounts.map((acc) =>
+              acc.id === activeAccount.id
+                ? {
+                    ...acc,
+                    fullName: updates.fullName ?? acc.fullName,
+                    email: updates.email ?? acc.email,
+                  }
+                : acc
+            )
+          : prev.accounts;
         return {
           ...prev,
+          accounts: updatedAccounts,
           application: { ...base, ...updates },
           activePathway: updates.pathway ?? prev.activePathway,
         };
@@ -322,6 +497,11 @@ export function RegalfProvider({ children }: { children: ReactNode }) {
       value={{
         route,
         navigate,
+        currentUser,
+        accounts: state.accounts,
+        signUpBasic,
+        signIn,
+        signOut,
         application: state.application,
         submitApplication,
         updateApplicationProfile,
@@ -338,6 +518,7 @@ export function RegalfProvider({ children }: { children: ReactNode }) {
         reviews: [...state.customReviews, ...INITIAL_REVIEWS],
         addReview,
         selectedJoinPathway: state.activePathway,
+        selectedJoinIntent: state.joinIntent,
         openJoinWithPathway,
         infoModal,
         setInfoModal,

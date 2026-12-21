@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LegalModal } from './components/LegalModal';
 import { RegalfProvider, useRegalf } from './context/RegalfContext';
+import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FoundersMatchPage } from './pages/FoundersMatchPage';
 import { HomePage } from './pages/HomePage';
@@ -25,6 +26,8 @@ function RegalfShell() {
       {route === 'journey' && <JourneyPage />}
       {route === 'founders-match' && <FoundersMatchPage />}
       {route === 'reviews' && <ReviewsPage />}
+      {route === 'signin' && <AuthPage mode="signin" />}
+      {route === 'signup' && <AuthPage mode="signup" />}
       {route === 'join' && <JoinPage />}
       {route === 'dashboard' && <DashboardPage />}
 
