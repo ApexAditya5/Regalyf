@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REGALF — Build Something That Matters</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b08e1f52aab409a1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1528',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#121B2F',
+        'on-navy-soft': '#EDF0FF',
+        'gold': '#B5945B',
+        'on-gold': '#0B1528',
+        'gold-deep': '#755A27',
+        'on-gold-deep': '#FFFFFF',
+        'gold-tint': '#FFEED8',
+        'on-gold-tint': '#271900',
+        'success': '#1E5631',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0B1528',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#121B2F',
+        'light-on-primary-container': '#D9E2FD',
+        'light-secondary': '#755A27',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED8',
+        'light-on-secondary-container': '#271900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-on-surface-variant': '#45474D',
+        'light-outline': '#76777D',
+        'light-outline-variant': '#C6C6CD',
+        'dark-primary': '#BDC6E0',
+        'dark-on-primary': '#0B1528',
+        'dark-primary-container': '#121B2F',
+        'dark-on-primary-container': '#D9E2FD',
+        'dark-secondary': '#E6C184',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#5B4211',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1528',
+        'dark-on-background': '#F2F1EC',
+        'dark-surface': '#0B1528',
+        'dark-surface-container-lowest': '#070E1B',
+        'dark-surface-container-low': '#121B2F',
+        'dark-surface-container': '#1A243B',
+        'dark-surface-container-high': '#273045',
+        'dark-surface-container-highest': '#3D475C',
+        'dark-on-surface': '#F2F1EC',
+        'dark-on-surface-variant': '#C6C6CD',
+        'dark-outline': '#8F9097',
+        'dark-outline-variant': '#3D475C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-navy selection:text-on-navy">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Left: REGALF Logo -->
+        <a href="../regalf-home/RegalfHome.html" class="flex items-center gap-gutter-sm group">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-navy">
+            <rect x="1" y="1" width="26" height="26" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M8 20V8H15.5C17.9853 8 19.5 9.34315 19.5 11.5C19.5 13.3 18.4 14.5 16.5 14.9L20 20H17.2L14 15.2H10.5V20H8ZM10.5 13.2H15C16.3 13.2 17 12.6 17 11.6C17 10.6 16.3 10 15 10H10.5V13.2Z" fill="currentColor"></path>
+            <rect x="21" y="21" width="3" height="3" fill="#B5945B"></rect>
+          </svg>
+          <span class="font-display text-headline-sm tracking-widest text-navy uppercase" data-design-text-token="headline-sm">REGALF</span>
+        </a>
+
+        <!-- Centre: Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../regalf-home/RegalfHome.html" class="font-label text-label-md uppercase text-navy border-b-2 border-gold pb-1" data-design-text-token="label-md">Home</a>
+          <a href="../regalf-home/RegalfHome.html#about" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-navy transition-colors duration-state-change" data-design-text-token="label-md">About</a>
+          <a href="../regalf-journey/RegalfJourney.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-navy transition-colors duration-state-change" data-design-text-token="label-md">Our Journey</a>
+          <a href="../regalf-founders-match/RegalfFoundersMatch.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-navy transition-colors duration-state-change" data-design-text-token="label-md">Founder Network</a>
+          <a href="../regalf-reviews/RegalfReviews.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-navy transition-colors duration-state-change" data-design-text-token="label-md">Reviews</a>
+        </nav>
+
+        <!-- Right: Login & Join REGALF -->
+        <div class="hidden lg:flex items-center gap-gutter-md">
+          <a href="../regalf-dashboard/RegalfDashboard.html" class="font-label text-label-md uppercase text-navy px-gutter-md py-gutter-sm hover:text-gold-deep transition-colors duration-state-change" data-design-text-token="label-md">Login</a>
+          <a href="../regalf-join/RegalfJoin.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-soft transition-colors duration-state-change">
+            <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Join REGALF</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-light-outline-variant rounded-sm text-navy">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileMenu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../regalf-home/RegalfHome.html" class="font-label text-label-lg uppercase text-navy">Home</a>
+        <a href="../regalf-home/RegalfHome.html#about" class="font-label text-label-lg uppercase text-light-on-surface-variant">About</a>
+        <a href="../regalf-journey/RegalfJourney.html" class="font-label text-label-lg uppercase text-light-on-surface-variant">Our Journey</a>
+        <a href="../regalf-founders-match/RegalfFoundersMatch.html" class="font-label text-label-lg uppercase text-light-on-surface-variant">Founder Network</a>
+        <a href="../regalf-reviews/RegalfReviews.html" class="font-label text-label-lg uppercase text-light-on-surface-variant">Reviews</a>
+        <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-md">
+          <a href="../regalf-dashboard/RegalfDashboard.html" class="font-label text-label-lg uppercase text-navy">Login</a>
+          <a href="../regalf-join/RegalfJoin.html" class="px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md uppercase">Join REGALF</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- 1. Hero Section -->
+      <section class="relative bg-navy text-on-navy overflow-hidden">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWsj3pmX8dtPJKH8Qsm7oC4vRL4MGrch84mUYHJzJMEKe11y6lqC2RC3mfqMS20aX_XgVBOnalPrWvEqq2js0De0pqH9Rx8xJTB54o_DidUVoQ5k-IZL4PCw9R4xLfaXP6_cqMFr6Wj7q0RpCk4eRxkBlsN_1R24-aEA5eKtY8-OpkvuA0OYx-K91cvoucJ-_ZCAyUh0jiNdpEp3LWp6_UG2HJ7wiAK3NYD8RCxcdWBqIlum50L0llV-Fk" alt="Founders collaborating around a walnut table inside the REGALF private club" class="w-full h-full object-cover opacity-35" data-stitch-original-src="4a7666c1bf48ea8c===../../images/hero_founders_club.jpg">
+          <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/50"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-page-margin py-section lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start border border-gold/60 bg-navy-soft px-gutter-md py-gutter-xs rounded-sm">
+              <span class="w-1.5 h-1.5 bg-gold rounded-full"></span>
+              <span class="font-label text-label-sm uppercase text-gold" data-design-text-token="label-sm">Not for everyone. Built for those who build.</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-navy text-balance" data-design-text-token="display-lg">
+              BUILD SOMETHING THAT MATTERS.
+            </h1>
+
+            <p class="font-body text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
+              An ecosystem for ambitious minds. A community where ideas turn into businesses, connections turn into partnerships, and founders become leaders.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="../regalf-join/RegalfJoin.html" data-component-id="button-gold" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md bg-gold text-on-gold rounded-sm border border-gold hover:bg-light-secondary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Become a Member</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#about" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-transparent text-on-navy rounded-sm border border-dark-outline hover:border-gold hover:text-gold transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Explore REGALF</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-dark-outline-variant pt-gutter-lg lg:pt-0 lg:pl-gutter-xl flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-gold" data-design-text-token="label-sm">Institutional Standard</span>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Curated access to practicing founders, private project rooms, and a vetted co-founder network across London, New York, and Singapore.
+            </p>
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
+              <div>
+                <p class="font-headline text-headline-md text-on-navy tabular-nums">3 Cities</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Private Houses</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-md text-on-navy tabular-nums">Cohort 04</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Queue Open</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. About REGALF -->
+      <section id="about" class="py-section lg:py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <span class="font-label text-label-md uppercase text-gold-deep" data-design-text-token="label-md">Our Philosophy</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              More Than a Community. A Place to Build.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              REGALF brings together ambitious people who want to learn entrepreneurship through real-world execution, collaborate with peers of equal caliber, and build enduring businesses.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              We operate at the intersection of a private members&#39; institution, an applied startup studio, and a high-trust partner network. There are no superficial mixers or vanity metrics here—only disciplined founders working side by side.
+            </p>
+            <div class="pt-gutter-sm flex flex-wrap gap-gutter-lg border-t border-light-outline-variant">
+              <a href="../regalf-journey/RegalfJourney.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg uppercase text-navy hover:text-gold-deep transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read The Making of REGALF</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="border border-light-outline-variant p-gutter-sm bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnanBP2FiFgwhRQNmmE9krlm1Kq64DnjSG7d1QlpjZM62_qFn4qmZxbXNVSxAySjTdxI7UreXPARM2TWu9-I4gddCDp67PQQ-hXtluYp0UpzuqolLbnVLBdMQYTRAnefKud05CwI3n2460-jCfl3O04lozFhp8OtdhMmCUFbcyFeDAN4Q9TEmeIVdp13PE6fjQoAijxJJ4qTC_KZnAFqmaGdxiC__97ocP5fq3Y9qZuYh6fbW9lkEegDLjQR9P" alt="Two founders reviewing strategic blueprints in the REGALF library lounge" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="e8a57c4dacdabb1a===../../images/about_library_session.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. The REGALF Experience -->
+      <section class="py-section lg:py-section-lg bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-md uppercase text-gold-deep" data-design-text-token="label-md">The REGALF Experience</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                What Members Experience Inside
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Every pillar is structured around tangible output, direct mentorship, and long-term partnership.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Card 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md hover:border-navy transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-gold-deep" aria-hidden="true">co_present</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">01</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Learn Directly From Founders</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Candid working sessions with operators actively scaling companies—covering pricing, distribution, hiring, and capital allocation.
+              </p>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md hover:border-navy transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-gold-deep" aria-hidden="true">architecture</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">02</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Work on Real Business Projects</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Move beyond theory by contributing to live commercial sprints, product launches, and market-entry initiatives.
+              </p>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md hover:border-navy transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-gold-deep" aria-hidden="true">trending_up</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">03</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Develop Entrepreneurial Skills</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Sharpen strategic judgment, financial literacy, and executive communication through structured peer critique.
+              </p>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md hover:border-navy transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-gold-deep" aria-hidden="true">groups</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">04</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Meet Ambitious Individuals</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Surround yourself with high-agency builders, engineers, and operators who hold the same standards you do.
+              </p>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md hover:border-navy transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-gold-deep" aria-hidden="true">handshake</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">05</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Find Potential Business Partners</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Use The Founders&#39; Match to discover vetted technical, commercial, and operational co-founders aligned with your thesis.
+              </p>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md hover:border-navy transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-gold-deep" aria-hidden="true">workspace_premium</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">06</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Build Meaningful Relationships</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Forge durable professional alliances built on shared execution rather than transactional networking.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Membership & Access Comparison -->
+      <section class="py-section lg:py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-md uppercase text-gold-deep" data-design-text-token="label-md">Membership &amp; Access</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Three Pathways Into REGALF
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Transparent tiers designed for aspiring builders, active co-founder seekers, and full-access members. Placeholder pricing shown below.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Tier 1: Founder Queue Registration -->
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase text-gold-deep" data-design-text-token="label-sm">01 · Consideration Queue</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Founder Queue Registration</h3>
+                <div class="flex items-baseline gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+                  <span class="font-headline text-headline-lg text-navy tabular-nums">$[Queue Fee]</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">/ one-time application</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Secures your formal review and numbered position in the queue to visit, learn, and work alongside REGALF founders.
+                </p>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-gold-deep" aria-hidden="true">check</span>
+                    <span>Official queue number &amp; live status tracking</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-gold-deep" aria-hidden="true">check</span>
+                    <span>Committee review of your entrepreneurial background</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-gold-deep" aria-hidden="true">check</span>
+                    <span>Priority invitation when cohort seats open</span>
+                  </li>
+                </ul>
+              </div>
+              <a href="../regalf-join/RegalfJoin.html" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-md uppercase hover:bg-navy-soft transition-colors duration-state-change">
+                Enter the Queue
+              </a>
+            </article>
+
+            <!-- Tier 2: Founders' Match Premium -->
+            <article class="h-full bg-navy text-on-navy border border-gold rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-gold" data-design-text-token="label-sm">02 · Co-Founder Network</span>
+                  <span class="px-gutter-sm py-gutter-xs bg-gold text-on-gold font-label text-label-sm uppercase rounded-sm">Most Popular</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-navy" data-design-text-token="headline-md">Founders&#39; Match Premium</h3>
+                <div class="flex items-baseline gap-gutter-xs border-b border-dark-outline-variant pb-gutter-md">
+                  <span class="font-headline text-headline-lg text-gold tabular-nums">$[Monthly / Annual]</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">/ membership</span>
+                </div>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  Full access to The Founders&#39; Match ecosystem to inspect complete dossiers and initiate direct co-founder conversations.
+                </p>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-on-navy">
+                    <span class="material-symbols-outlined text-title-md text-gold" aria-hidden="true">check</span>
+                    <span>Complete, unredacted founder profiles &amp; portfolios</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-on-navy">
+                    <span class="material-symbols-outlined text-title-md text-gold" aria-hidden="true">check</span>
+                    <span>Direct contact options &amp; connection requests</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-on-navy">
+                    <span class="material-symbols-outlined text-title-md text-gold" aria-hidden="true">check</span>
+                    <span>Express formal interest in prospective partners</span>
+                  </li>
+                </ul>
+              </div>
+              <a href="../regalf-founders-match/RegalfFoundersMatch.html" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-gold text-on-gold rounded-sm font-label text-label-md uppercase hover:bg-light-secondary-container transition-colors duration-state-change">
+                Unlock Founders&#39; Match
+              </a>
+            </article>
+
+            <!-- Tier 3: Exclusive Opportunities & Experiences -->
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase text-gold-deep" data-design-text-token="label-sm">03 · Private Patronage</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Exclusive Opportunities</h3>
+                <div class="flex items-baseline gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+                  <span class="font-headline text-headline-lg text-navy tabular-nums">$[Custom Tier]</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">/ by invitation</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  For selected members invited into closed-door founder residencies, venture studio sprints, and private summits.
+                </p>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-gold-deep" aria-hidden="true">check</span>
+                    <span>In-person working sessions with REGALF founders</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-gold-deep" aria-hidden="true">check</span>
+                    <span>Direct participation in live venture builds</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-md text-gold-deep" aria-hidden="true">check</span>
+                    <span>Private dinners &amp; cross-border founder salons</span>
+                  </li>
+                </ul>
+              </div>
+              <a href="../regalf-join/RegalfJoin.html" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-transparent text-navy border border-navy rounded-sm font-label text-label-md uppercase hover:bg-light-surface-container transition-colors duration-state-change">
+                Apply for Consideration
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-on-navy border-t border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-dark-outline-variant">
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-on-navy">
+                <rect x="1" y="1" width="26" height="26" stroke="currentColor" stroke-width="1.5"></rect>
+                <path d="M8 20V8H15.5C17.9853 8 19.5 9.34315 19.5 11.5C19.5 13.3 18.4 14.5 16.5 14.9L20 20H17.2L14 15.2H10.5V20H8ZM10.5 13.2H15C16.3 13.2 17 12.6 17 11.6C17 10.6 16.3 10 15 10H10.5V13.2Z" fill="currentColor"></path>
+                <rect x="21" y="21" width="3" height="3" fill="#B5945B"></rect>
+              </svg>
+              <span class="font-display text-headline-sm tracking-widest uppercase">REGALF</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant max-w-sm">
+              An exclusive founders&#39; institution, applied accelerator, and co-founder network for those committed to building enduring enterprises.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-gold">Navigation</span>
+            <a href="../regalf-home/RegalfHome.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">Home</a>
+            <a href="../regalf-home/RegalfHome.html#about" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">About</a>
+            <a href="../regalf-journey/RegalfJourney.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">Our Journey</a>
+            <a href="../regalf-founders-match/RegalfFoundersMatch.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">Founder Network</a>
+            <a href="../regalf-reviews/RegalfReviews.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">Reviews</a>
+            <a href="../regalf-dashboard/RegalfDashboard.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">Member Portal</a>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-gold">Contact &amp; Channels</span>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">concierge@regalf.org</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">London · New York · Singapore</p>
+            <div class="flex items-center gap-gutter-md pt-gutter-xs">
+              <a href="#instagram" class="font-label text-label-md uppercase text-on-navy hover:text-gold">Instagram</a>
+              <a href="#linkedin" class="font-label text-label-md uppercase text-on-navy hover:text-gold">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+          <p class="font-label text-label-sm uppercase tracking-widest text-gold">
+            AMBITION BRINGS US TOGETHER. BUILDING SETS US APART.
+          </p>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#privacy" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">Privacy Policy</a>
+            <a href="#terms" class="font-body text-body-sm text-dark-on-surface-variant hover:text-on-navy">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.hidden = !mobileMenu.hidden;
+      });
+    }
+  </script>
+
+
+</body></html>

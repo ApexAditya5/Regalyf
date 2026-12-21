@@ -1,0 +1,6 @@
+{
+  "name": "REGALF",
+  "description": "An exclusive founders' institution, applied startup studio, and vetted co-founder network across London, New York, and Singapore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
